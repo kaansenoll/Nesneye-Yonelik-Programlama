@@ -5,8 +5,7 @@ namespace AkilliEvYonetimi
 {
     public interface IAyarlanabilir
     {
-        string AyarAciklamasi { get; }
-        void AyarYap(int yeniDeger);
+        void AyarYap();
     }
 
     public abstract class Cihaz
@@ -14,6 +13,7 @@ namespace AkilliEvYonetimi
         public int Kimlik { get; private set; }
         public string Ad { get; set; }
         public bool AcikMi { get; private set; }
+
         protected Cihaz(int kimlik, string ad)
         {
             Kimlik = kimlik;
@@ -31,50 +31,32 @@ namespace AkilliEvYonetimi
             AcikMi = false;
         }
 
-        protected string DurumMetniGetir()
-        {
-            if (AcikMi)
-            {
-                return "Açık";
-            }
-            else
-            {
-                return "Kapalı";
-            }
-        }
-
         public abstract void BilgileriGoster();
     }
 
     public class Lamba : Cihaz, IAyarlanabilir
     {
-        private int _parlaklik = 50;
-        public int Parlaklik
-        {
-            get { return _parlaklik; }
-            set
-            {
-                if (value >= 1 && value <= 100)
-                {
-                    _parlaklik = value;
-                }
-            }
-        }
-
-        public string AyarAciklamasi
-        {
-            get
-            {
-                return "Parlaklık (1-100)";
-            }
-        }
+        public int Parlaklik { get; private set; } = 50;
 
         public Lamba(int kimlik, string ad) : base(kimlik, ad)
         {
         }
 
-        public void AyarYap(int yeniDeger)
+        public void AyarYap()
         {
+            if (!AcikMi)
+            {
+                Console.WriteLine($"Hata! '{Ad}' kapalı olduğu için parlaklık ayarlanamaz. Önce cihazı açınız.");
+                return;
+            }
+
+            Console.Write("Yeni parlaklık değerini giriniz (1-100): ");
+            if (!int.TryParse(Console.ReadLine(), out int yeniDeger))
+            {
+                Console.WriteLine($"Hata! Geçerli bir tam sayı giriniz. Mevcut parlaklık (%{Parlaklik}) korundu.");
+                return;
+            }
+
             if (yeniDeger >= 1 && yeniDeger <= 100)
             {
                 Parlaklik = yeniDeger;
@@ -82,45 +64,39 @@ namespace AkilliEvYonetimi
             }
             else
             {
-                Console.WriteLine("Hata! Parlaklık 1 ile 100 arasında olmalıdır.");
+                Console.WriteLine($"Hata! Parlaklık 1 ile 100 arasında olmalıdır. Mevcut parlaklık (%{Parlaklik}) korundu.");
             }
         }
 
         public override void BilgileriGoster()
         {
-            Console.WriteLine($"Kimlik: {Kimlik} | Ad: {Ad} | Tür: Lamba | Durum: {DurumMetniGetir()} | Parlaklık: %{Parlaklik}");
+            Console.WriteLine($"Kimlik: {Kimlik} | Ad: {Ad} | Tür: Lamba | Durum: {(AcikMi ? "Açık" : "Kapalı")} | Parlaklık: %{Parlaklik}");
         }
     }
 
     public class Klima : Cihaz, IAyarlanabilir
     {
-        private int _hedefSicaklik = 24;
-        public int HedefSicaklik
-        {
-            get { return _hedefSicaklik; }
-            set
-            {
-                if (value >= 16 && value <= 30)
-                {
-                    _hedefSicaklik = value;
-                }
-            }
-        }
-
-        public string AyarAciklamasi
-        {
-            get
-            {
-                return "Hedef Sıcaklık (16-30 °C)";
-            }
-        }
+        public int HedefSicaklik { get; private set; } = 24;
 
         public Klima(int kimlik, string ad) : base(kimlik, ad)
         {
         }
 
-        public void AyarYap(int yeniDeger)
+        public void AyarYap()
         {
+            if (!AcikMi)
+            {
+                Console.WriteLine($"Hata! '{Ad}' kapalı olduğu için hedef sıcaklık ayarlanamaz. Önce cihazı açınız.");
+                return;
+            }
+
+            Console.Write("Yeni hedef sıcaklık değerini giriniz (16-30 °C): ");
+            if (!int.TryParse(Console.ReadLine(), out int yeniDeger))
+            {
+                Console.WriteLine($"Hata! Geçerli bir tam sayı giriniz. Mevcut hedef sıcaklık ({HedefSicaklik} °C) korundu.");
+                return;
+            }
+
             if (yeniDeger >= 16 && yeniDeger <= 30)
             {
                 HedefSicaklik = yeniDeger;
@@ -128,13 +104,13 @@ namespace AkilliEvYonetimi
             }
             else
             {
-                Console.WriteLine("Hata! Hedef sıcaklık 16 ile 30 °C arasında olmalıdır.");
+                Console.WriteLine($"Hata! Hedef sıcaklık 16 ile 30 °C arasında olmalıdır. Mevcut hedef sıcaklık ({HedefSicaklik} °C) korundu.");
             }
         }
 
         public override void BilgileriGoster()
         {
-            Console.WriteLine($"Kimlik: {Kimlik} | Ad: {Ad} | Tür: Klima | Durum: {DurumMetniGetir()} | Hedef Sıcaklık: {HedefSicaklik} °C");
+            Console.WriteLine($"Kimlik: {Kimlik} | Ad: {Ad} | Tür: Klima | Durum: {(AcikMi ? "Açık" : "Kapalı")} | Hedef Sıcaklık: {HedefSicaklik} °C");
         }
     }
 
@@ -146,7 +122,7 @@ namespace AkilliEvYonetimi
 
         public override void BilgileriGoster()
         {
-            Console.WriteLine($"Kimlik: {Kimlik} | Ad: {Ad} | Tür: Güvenlik Sistemi | Durum: {DurumMetniGetir()}");
+            Console.WriteLine($"Kimlik: {Kimlik} | Ad: {Ad} | Tür: Güvenlik Sistemi | Durum: {(AcikMi ? "Açık" : "Kapalı")}");
         }
     }
 
@@ -329,14 +305,7 @@ namespace AkilliEvYonetimi
 
             if (hedefCihaz is IAyarlanabilir ayarlanabilirCihaz)
             {
-                Console.Write($"Yeni {ayarlanabilirCihaz.AyarAciklamasi} değerini giriniz: ");
-                if (!int.TryParse(Console.ReadLine(), out int yeniDeger))
-                {
-                    Console.WriteLine("Hata! Geçerli bir tam sayı değeri giriniz.");
-                    return;
-                }
-
-                ayarlanabilirCihaz.AyarYap(yeniDeger);
+                ayarlanabilirCihaz.AyarYap();
             }
             else
             {
