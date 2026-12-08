@@ -8,7 +8,7 @@ Hafta 2
 
 Hafta 3
 
-1) 2. haftada Program sınıfı hem menüyü hem de cihaz işlemlerini yönetiyordu. Bu sorumlulukları ayırmak için CihazYoneticisi oluşturuldu. Cihaz listesi ile ekleme, bulma, listeleme, açma, kapatma ve ayarlama işlemleri bu sınıftadır. Program ise kullanıcı menüsüyle ilgilenir.
+1) İkinci haftada Program sınıfı hem menüyü hem de cihaz işlemlerini yönetiyordu. Bu sorumlulukları ayırmak için CihazYoneticisi oluşturuldu. Cihaz listesi ile ekleme, bulma, listeleme, açma, kapatma ve ayarlama işlemleri bu sınıftadır. Program ise kullanıcı menüsüyle ilgilenir.
 
 2) CihazYoneticisi'nin direkt olarak KonsolBildirimServisi'ne bağlı olması durumunda ileride SMS veya farklı bir bildirim yöntemine geçilmek istendiğinde CihazYoneticisi sınıfında değişiklikler yapmak gerekecekti. Bu yüzden IBildirimServisi arayüzüne bağlıdır. Bu sayede yeni bir bildirim yöntemi eklendiğinde sadece arayüzü uygulayan yeni bir sınıf yazılması yeterli olacaktır.
 
